@@ -1,6 +1,18 @@
 # STATE — BarBro
 
-Updated: 2026-10-09
+Updated: 2026-11-15
+
+## Parked (2026-11-15)
+
+SS parked the product to stop recurring costs. Decisions: delete the Hetzner server `barbro-server` without a snapshot
+(it can be rebuilt from `infra/cloud-init.yaml` per `infra/README.md`; the database held only SS's test account); turn off
+auto-renew of `barbro.dev` in Cloudflare Registrar (paid through about 2027-10-04, then it may be lost). Free services
+stay: GitHub repos, GHCR images, Cloudflare zone and tunnel, the Google Auth Platform project. Until the server is
+recreated, `https://barbro.dev` is down; the state below describes the product as it was before parking.
+
+To resume: re-enable auto-renew (or re-register the domain), create the server with `hcloud server create …
+--user-data-from-file infra/cloud-init.yaml`, put the tunnel token and the Google client secret into `/etc/barbro/`,
+install the deploy agent from the release directory, then continue with "Next step" below.
 
 ## Phase and milestone
 
